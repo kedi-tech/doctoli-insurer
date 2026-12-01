@@ -1,0 +1,21 @@
+# DÔCTÔLI — insurer
+
+Web console (Next.js).
+
+| | |
+|---|---|
+| Open | `http://SERVER_IP:3004` |
+| Backend | `http://SERVER_IP:3000` (repo `doctoli-backend`) |
+| Deploy | every push to `main` (Actions › Deploy) |
+
+Secrets used (organisation): `SERVER_IP`, `SERVER_USER`, `SERVER_SSH_KEY`.
+
+This repository is exported from the DÔCTÔLI monorepo (`node deploy/export.mjs insurer`).
+`packages/` is a copy of the shared code: change it in the monorepo, then export again.
+
+Run locally:
+
+```
+npm install
+npm run dev -w apps/insurer
+```
