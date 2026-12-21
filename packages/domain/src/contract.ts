@@ -158,6 +158,11 @@ export interface PatientAuthApi {
   /** Restores a persisted session on cold start. Null when signed out. */
   restoreSession(): Promise<Session | null>;
   signOut(): Promise<void>;
+  /**
+   * Permanently deletes the account and signs out. Refused with
+   * `orders_in_progress` while an order is running.
+   */
+  deleteAccount(): Promise<void>;
 }
 
 export interface PatientApi {

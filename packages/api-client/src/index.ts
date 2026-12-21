@@ -5,3 +5,4 @@ export * from './idempotency';
 export * from './tokens';
 export * from './revive';
 export * from './console';
+export * from './pages';

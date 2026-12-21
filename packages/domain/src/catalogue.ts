@@ -47,6 +47,8 @@ export type CatalogueItem = {
    * indication, never a reservation — the pharmacy confirms on the order.
    */
   inStock: boolean;
+  /** Units on the shelf, for the counter only. Absent when the pharmacy does not count this item. */
+  quantity?: number;
   /** Shown on the direct-order path so a patient knows what they are taking. */
   shortIndication?: string;
 };

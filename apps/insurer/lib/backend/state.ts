@@ -11,6 +11,7 @@
  * FRONTEND-API §4.6/§5.7 and `dto.ts`.
  */
 
+import { getAllPages } from '@doctoli/api-client';
 import type { FraudSignalKind } from '@doctoli/domain/fraud';
 import { bps, gnf } from '@doctoli/domain/money';
 import type { PartnerEstablishment, WeeklyHours } from '@doctoli/domain/network';
@@ -346,11 +347,11 @@ export type LoadedState = { state: InsurerState; alerts: ServerAlert[]; rejectio
 export async function loadInsurerState(insurerId: string): Promise<LoadedState> {
   const { http } = backend;
   const [members, enrolments, companies, network, claims, authorisations, batches, alerts, codes] = await Promise.all([
-    http.get<unknown>('/insurer/members', { query: { limit: 1000, offset: 0 } }),
+    getAllPages(http, '/insurer/members', { max: 1000 }),
     optional(http.get<unknown>('/insurer/enrolments'), []),
     optional(http.get<unknown>('/insurer/companies'), []),
     optional(http.get<unknown>('/insurer/network'), []),
-    http.get<unknown>('/insurer/claims'),
+    getAllPages(http, '/insurer/claims', { max: 1000 }),
     optional(http.get<unknown>('/insurer/authorisations'), []),
     optional(http.get<unknown>('/insurer/batches'), []),
     optional(http.get<unknown>('/insurer/alerts', { query: { includeReviewed: true } }), []),
